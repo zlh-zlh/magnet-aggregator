@@ -1,0 +1,5 @@
+# 界面只需要 QtCore/QtGui/QtWidgets，装 PySide6-Essentials 即可（体积小一半）
+PySide6-Essentials>=6.6
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=4.9
