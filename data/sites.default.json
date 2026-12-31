@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "name": "磁力猫",
+      "search_url": "https://clm18.vip/search?word={keyword_b64}&sort=rele&p={page}",
+      "web_url": "https://clm18.vip/search?word={keyword_b64}&sort=rele&p={page}",
+      "base_url": "https://clm18.vip",
+      "enabled": true,
+      "method": "GET",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {},
+      "parse": {
+        "mode": "regex",
+        "item": "",
+        "title": "",
+        "magnet": "",
+        "size": "",
+        "date": "",
+        "detail": "",
+        "regex_item": "<a[^>]+href=\"(?P<detail>/information/[^\"]+)\"[^>]*>(?P<title>.*?)</a>.*?<em>文件大小：</em>(?P<size>[^<]*)<em>创建时间：</em>(?P<date>[^<]*)",
+        "regex_flags": "s"
+      },
+      "post_body": "",
+      "follow_detail": true,
+      "note": "clm18.vip，搜索词要 base64 编码，磁力链接在详情页（脚本注入的内容会自动解码）"
+    },
+    {
+      "name": "磁力狗",
+      "search_url": "https://cdn.ciligou.in:39520/search?word={keyword}&sort=rel&page={page}",
+      "web_url": "https://cdn.ciligou.in:39520/search?word={keyword}&sort=rel&page={page}",
+      "base_url": "https://cdn.ciligou.in:39520",
+      "enabled": true,
+      "method": "GET",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {
+        "Referer": "https://ciligou.de/"
+      },
+      "parse": {
+        "mode": "regex",
+        "item": "",
+        "title": "",
+        "magnet": "",
+        "size": "",
+        "date": "",
+        "detail": "",
+        "regex_item": "<a[^>]+href=\"(?P<detail>/information/[^\"]+)\"[^>]*>(?P<title>.*?)</a>.*?<em>文件大小：</em>(?P<size>[^<]*)<em>创建时间：</em>(?P<date>[^<]*)",
+        "regex_flags": "s"
+      },
+      "post_body": "",
+      "follow_detail": true,
+      "note": "ciligou.de 首页是个 iframe，实际搜索页在 cdn.ciligou.in:39520，磁力链接在详情页"
+    },
+    {
+      "name": "磁力海",
+      "search_url": "https://drum.id1105navy.top/api/v1/search",
+      "web_url": "https://drum.id1105navy.top/sh/result?keyword={keyword}&page={page}&order_by=_score",
+      "base_url": "https://drum.id1105navy.top",
+      "enabled": true,
+      "method": "POST",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {
+        "Referer": "https://drum.id1105navy.top/sh/",
+        "Origin": "https://drum.id1105navy.top"
+      },
+      "parse": {
+        "mode": "json",
+        "item": "data.list",
+        "title": "name",
+        "magnet": "magnet:?xt=urn:btih:{hash}",
+        "size": "size_format",
+        "date": "created_at",
+        "detail": "",
+        "regex_item": "",
+        "regex_flags": "s"
+      },
+      "post_body": "{\"page\": {page}, \"keyword\": \"{keyword}\", \"order_by\": \"_score\", \"in_app\": true}",
+      "follow_detail": false,
+      "note": "drum.id1105navy.top（磁力海），走它自己的 JSON 搜索接口；in_app=true 才会返回 hash"
+    },
+    {
+      "name": "无限磁力",
+      "search_url": "https://beer.cilifanghua1.com/api/v1/search",
+      "web_url": "https://beer.cilifanghua1.com/sh/result?keyword={keyword}&page={page}&order_by=_score",
+      "base_url": "https://beer.cilifanghua1.com",
+      "enabled": true,
+      "method": "POST",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {
+        "Referer": "https://beer.cilifanghua1.com/sh/",
+        "Origin": "https://beer.cilifanghua1.com"
+      },
+      "parse": {
+        "mode": "json",
+        "item": "data.list",
+        "title": "name",
+        "magnet": "magnet:?xt=urn:btih:{hash}",
+        "size": "size_format",
+        "date": "created_at",
+        "detail": "",
+        "regex_item": "",
+        "regex_flags": "s"
+      },
+      "post_body": "{\"page\": {page}, \"keyword\": \"{keyword}\", \"order_by\": \"_score\", \"in_app\": true}",
+      "follow_detail": false,
+      "note": "miao2021.net 搜索会跳转到 beer.cilifanghua1.com（无限磁力），接口与磁力海同一套"
+    },
+    {
+      "name": "btfox",
+      "search_url": "https://www.btfox.shop/api/ssbc",
+      "web_url": "https://www.btfox.shop/list.html?key={keyword}&pageindex={page}",
+      "base_url": "https://www.btfox.shop",
+      "enabled": true,
+      "method": "POST",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {
+        "Referer": "https://www.btfox.shop/"
+      },
+      "parse": {
+        "mode": "json",
+        "item": "data.infos.torrent",
+        "title": "name_simple",
+        "magnet": "magnet:?xt=urn:btih:{infohash}",
+        "size": "size",
+        "date": "createdate",
+        "detail": "",
+        "regex_item": "",
+        "regex_flags": "s"
+      },
+      "post_body": "key={keyword}&type=all&from={page}",
+      "follow_detail": false,
+      "note": "www.btfox.shop，表单 POST 到 /api/ssbc，返回 JSON 里的 infohash 可直接拼磁力"
+    },
+    {
+      "name": "无极磁链",
+      "search_url": "https://cili.info/search?q={keyword}&page={page}",
+      "web_url": "https://cili.info/",
+      "base_url": "https://cili.info",
+      "enabled": true,
+      "method": "GET",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {
+        "Referer": "https://cili.info/"
+      },
+      "parse": {
+        "mode": "regex",
+        "item": "",
+        "title": "",
+        "magnet": "",
+        "size": "",
+        "date": "",
+        "detail": "",
+        "regex_item": "<a[^>]+href=\"(?P<detail>/![^\"]+)\"[^>]*>(?P<title>.*?)</a>",
+        "regex_flags": "si"
+      },
+      "post_body": "",
+      "follow_detail": true,
+      "verify_ssl": false,
+      "note": "无极磁链（cili.info），列表页只给 /!slug 详情链接，磁力在详情页里；来自无极官方发布页，GitHub 磁力站清单里也多有标注"
+    }
+  ]
+}

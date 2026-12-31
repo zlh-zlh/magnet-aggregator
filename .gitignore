@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# PyInstaller
+build/
+
+# 运行时数据（首次启动自动生成；只保留 *.default.json 与 example）
+data/logs/
+data/sites.json
+data/nav_sources.json
+data/discovered.json
+data/history.json*
+data/settings.json*
+data/selftest.txt
+data/cache/
+
+# dist 下只提交 exe，运行时生成的数据目录不入库
+dist/data/
+
+# 本地临时文件
+*.log
+*.bak
+.tmp_*/
+
+# WorkBuddy 资源附属文件
+*.miora

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "name": "示例站点（把地址换成你的站点后再启用）",
+      "search_url": "https://example.com/search?q={keyword}&page={page}",
+      "web_url": "",
+      "base_url": "",
+      "enabled": false,
+      "method": "GET",
+      "encoding": "",
+      "timeout": 15,
+      "headers": {},
+      "parse": {
+        "mode": "css",
+        "item": "tr.list-item",
+        "title": "a:not([href^=\"magnet:\"])",
+        "magnet": "a[href^=\"magnet:\"]@href",
+        "size": "td.size",
+        "date": "td.date",
+        "detail": "a:not([href^=\"magnet:\"])@href",
+        "regex_item": "",
+        "regex_flags": "s"
+      },
+      "follow_detail": false,
+      "note": "这是一个格式示例，地址和选择器都是占位内容，启用前请改成真实站点"
+    }
+  ]
+}
